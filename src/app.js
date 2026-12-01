@@ -3,6 +3,7 @@ const cookieParser = require('cookie-parser');
 
 const authRoutes = require('./routes/auth.routes');
 const categoryRoutes = require('./routes/category.routes');
+const skillRoutes = require('./routes/skill.routes');
 
 const app = express();
 
@@ -13,5 +14,6 @@ app.use(cookieParser());
 // Routes :
 app.use('/auth', authRoutes);
 app.use('/categories', categoryRoutes);
+app.use('/skills', skillRoutes);
 
 module.exports = app;
