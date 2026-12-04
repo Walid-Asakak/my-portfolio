@@ -1,5 +1,9 @@
 const Skill = require('../models/skill.model');
 const Category = require('../models/category.model');
+const BaseRepository = require('../repositories/baseRepository.repository');
+
+const skillRepository = new BaseRepository(Skill);
+const categoryRepository = new BaseRepository(Category);
 
 // Create a new skill
 const createNewSkill = async (req, res) => {
@@ -13,8 +17,8 @@ const createNewSkill = async (req, res) => {
             });
         }
 
-        // The category must exists 
-        const category = await Category.findByPk(id_category);
+        // The category must exist
+        const category = await categoryRepository.findById(id_category);
 
         if(!category){
             return res.status(404).json({
@@ -23,7 +27,7 @@ const createNewSkill = async (req, res) => {
         }
         
         // Add a skill in an existing category
-        const newSkill = await Skill.create({
+        const newSkill = await skillRepository.create({
             name: name.trim(),
             icon: icon.trim(),
             id_category
@@ -43,7 +47,7 @@ const createNewSkill = async (req, res) => {
 // Get all skills :
 const getAllSkills = async (req, res) => {
     try {
-        const skills = await Skill.findAll();
+        const skills = await skillRepository.findAll();
 
         return res.status(200).json(skills);
     }
@@ -60,7 +64,7 @@ const getAllSkills = async (req, res) => {
 const getSkillById = async (req, res) => {
     try {
         const {id} = req.params;
-        const skillById = await Skill.findByPk(id);
+        const skillById = await skillRepository.findById(id);
 
         if(!skillById){
             return res.status(404).json({
@@ -92,7 +96,7 @@ const updateSkill = async(req, res) => {
             });
         }
 
-        const updatedSkill = await Skill.findByPk(id);
+        const updatedSkill = await skillRepository.findById(id);
 
         if(!updatedSkill) {
             return res.status(404).json({
@@ -101,7 +105,7 @@ const updateSkill = async(req, res) => {
         }
 
         // Check if the category exists 
-        const category = await Category.findByPk(id_category);
+        const category = await categoryRepository.findById(id_category);
 
         if (!category) {
             return res.status(404).json({
@@ -109,7 +113,7 @@ const updateSkill = async(req, res) => {
             });
         }
 
-        await updatedSkill.update({
+        await skillRepository.update(updatedSkill, {
             name: name.trim(),
             icon: icon.trim(),
             id_category
@@ -131,7 +135,7 @@ const deleteSkill = async(req, res) => {
     try {
         const {id} = req.params;
 
-        const deletedSkill = await Skill.findByPk(id);
+        const deletedSkill = await skillRepository.findById(id);
 
         if(!deletedSkill) {
             return res.status(404).json({
@@ -139,7 +143,7 @@ const deleteSkill = async(req, res) => {
             });
         }
 
-        await deletedSkill.destroy();
+        await skillRepository.delete(deletedSkill);
 
         return res.status(200).json({
             message: 'Skill deleted successfully'
