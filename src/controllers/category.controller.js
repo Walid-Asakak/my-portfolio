@@ -1,4 +1,6 @@
 const Category = require("../models/category.model");
+const BaseRepository = require('../repositories/baseRepository.repository');
+const categoryRepository = new BaseRepository(Category);
 
 // Create a new category :
 const createNewCategory = async (req, res) => {
@@ -12,7 +14,7 @@ const createNewCategory = async (req, res) => {
             });
         }
         
-        const newCategory = await Category.create({
+        const newCategory = await categoryRepository.create({
             name_category: name_category.trim()
         });
 
@@ -30,7 +32,7 @@ const createNewCategory = async (req, res) => {
 // Get all categories :
 const getAllCategories = async (req, res) => {
     try {
-        const categories = await Category.findAll();
+        const categories = await categoryRepository.findAll();
 
         return res.status(200).json(categories);
     }
@@ -47,7 +49,7 @@ const getAllCategories = async (req, res) => {
 const getCategoryById = async (req, res) => {
     try {
         const {id} = req.params;
-        const category = await Category.findByPk(id);
+        const category = await categoryRepository.findById(id);
 
         if(!category){
             return res.status(404).json({
@@ -79,7 +81,7 @@ const updateCategory = async(req, res) => {
             });
         }
 
-        const updatedCategory = await Category.findByPk(id);
+        const updatedCategory = await categoryRepository.findById(id);
 
         if(!updatedCategory) {
             return res.status(404).json({
@@ -87,7 +89,7 @@ const updateCategory = async(req, res) => {
             });
         }
 
-        await updatedCategory.update({
+        await categoryRepository.update(updatedCategory, {
             name_category: name_category.trim()
         });
 
@@ -107,7 +109,7 @@ const deleteCategory = async(req, res) => {
     try {
         const {id} = req.params;
 
-        const deletedCategory = await Category.findByPk(id);
+        const deletedCategory = await categoryRepository.findById(id);
 
         if(!deletedCategory) {
             return res.status(404).json({
@@ -115,7 +117,7 @@ const deleteCategory = async(req, res) => {
             });
         }
 
-        await deletedCategory.destroy();
+        await categoryRepository.delete(deletedCategory);
 
         return res.status(200).json({
             message: 'Category deleted successfully'
