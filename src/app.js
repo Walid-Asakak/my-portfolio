@@ -9,6 +9,7 @@ const projectRoutes = require('./routes/project.routes');
 const imageRoutes = require('./routes/image.routes');
 const messageRoutes = require('./routes/message.routes');
 const profileRoutes = require('./routes/profile.routes');
+const projectSkillRoutes = require('./routes/projectSkill.routes');
 
 const app = express();
 
@@ -25,5 +26,6 @@ app.use('/projects', projectRoutes)
 app.use('/images', imageRoutes);
 app.use('/messages', messageRoutes);
 app.use('/profiles', profileRoutes);
+app.use('/project-skills', projectSkillRoutes);
 
 module.exports = app;
