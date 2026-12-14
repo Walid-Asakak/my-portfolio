@@ -9,6 +9,8 @@ const {
     deleteProject
 }= require('../controllers/project.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all projects :
 router.get('/', getAllProjects);
 
@@ -16,12 +18,12 @@ router.get('/', getAllProjects);
 router.get('/:id', getProjectById);
 
 // Add a new project (only admin) :
-router.post('/', createNewProject);
+router.post('/', isAuthenticated, createNewProject);
 
 // Update a project (only admin) :
-router.put('/:id', updateProject);
+router.put('/:id', isAuthenticated, updateProject);
 
 // Delete a project (only admin) :
-router.delete('/:id', deleteProject);
+router.delete('/:id', isAuthenticated, deleteProject);
 
 module.exports = router;

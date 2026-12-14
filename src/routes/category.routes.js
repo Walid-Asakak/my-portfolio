@@ -9,6 +9,8 @@ const {
     deleteCategory
 } = require('../controllers/category.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all categories :
 router.get('/', getAllCategories);
 
@@ -16,12 +18,12 @@ router.get('/', getAllCategories);
 router.get('/:id', getCategoryById);
 
 // Create a new category (only admin) :
-router.post('/', createNewCategory);
+router.post('/', isAuthenticated, createNewCategory);
 
 // Update a category (only admin) :
-router.put('/:id', updateCategory);
+router.put('/:id', isAuthenticated, updateCategory);
 
 // Delete a category (only admin) :
-router.delete('/:id', deleteCategory);
+router.delete('/:id', isAuthenticated, deleteCategory);
 
 module.exports = router;

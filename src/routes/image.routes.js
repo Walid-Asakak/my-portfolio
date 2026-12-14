@@ -9,6 +9,8 @@ const {
     updateImage
 }= require('../controllers/image.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all image :
 router.get('/', getAllImages);
 
@@ -16,12 +18,12 @@ router.get('/', getAllImages);
 router.get('/:id', getImageById);
 
 // Add a new image (only admin) :
-router.post('/', createNewImage);
+router.post('/', isAuthenticated, createNewImage);
 
 // Update an image (only admin) :
-router.put('/:id', updateImage);
+router.put('/:id', isAuthenticated, updateImage);
 
 // Delete an image (only admin) :
-router.delete('/:id', deleteImage);
+router.delete('/:id', isAuthenticated, deleteImage);
 
 module.exports = router;

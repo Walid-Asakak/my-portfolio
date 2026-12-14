@@ -8,16 +8,18 @@ const {
     deleteProjectSkill
 } = require('../controllers/projectSkill.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all project-skill associations
 router.get('/', getAllProjectSkills);
 
 // Get an association by project id and skill id
 router.get('/:id_project/:id_skill', getProjectSkillByIds);
 
-// Create a new profile (only admin) :
-router.post('/', createProjectSkill);
+// Create a new project-skill association (only admin) :
+router.post('/', isAuthenticated, createProjectSkill);
 
-// Delete a profile (only admin) :
-router.delete('/:id_project/:id_skill', deleteProjectSkill);
+// Delete a project-skill association (only admin) :
+router.delete('/:id_project/:id_skill', isAuthenticated, deleteProjectSkill);
 
 module.exports = router;

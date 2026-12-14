@@ -9,6 +9,8 @@ const {
     updateExperience
 }= require('../controllers/experience.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all experiences :
 router.get('/', getAllExperiences);
 
@@ -16,12 +18,12 @@ router.get('/', getAllExperiences);
 router.get('/:id', getExperienceById);
 
 // Add a new experience (only admin) :
-router.post('/', createNewExperience);
+router.post('/', isAuthenticated, createNewExperience);
 
 // Update an experience (only admin) :
-router.put('/:id', updateExperience);
+router.put('/:id', isAuthenticated, updateExperience);
 
 // Delete an experience (only admin) :
-router.delete('/:id', deleteExperience);
+router.delete('/:id', isAuthenticated, deleteExperience);
 
 module.exports = router;

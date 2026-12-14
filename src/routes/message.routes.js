@@ -9,19 +9,21 @@ const {
     deleteMessage
 }= require('../controllers/message.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all messages (only admin) :
-router.get('/', getAllMessages);
+router.get('/', isAuthenticated, getAllMessages);
 
 // Get message by id (only admin) :
-router.get('/:id', getMessageById);
+router.get('/:id', isAuthenticated, getMessageById);
 
 // Send a new message :
 router.post('/', sendNewMessage);
 
 // Update a message (only admin) :
-router.put('/:id', updateMessage);
+router.put('/:id', isAuthenticated, updateMessage);
 
 // Delete a message (only admin) :
-router.delete('/:id', deleteMessage);
+router.delete('/:id', isAuthenticated, deleteMessage);
 
 module.exports = router;

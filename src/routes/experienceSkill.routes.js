@@ -8,6 +8,8 @@ const {
     deleteExperienceSkill
 } = require('../controllers/experienceSkill.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all experience-skill associations
 router.get('/', getAllExperienceSkills);
 
@@ -15,9 +17,9 @@ router.get('/', getAllExperienceSkills);
 router.get('/:id_experience/:id_skill', getExperienceSkillByIds);
 
 // Create a new experience-skill association (only admin) :
-router.post('/', createExperienceSkill);
+router.post('/', isAuthenticated, createExperienceSkill);
 
 // Delete an experience-skill association (only admin) :
-router.delete('/:id_experience/:id_skill', deleteExperienceSkill);
+router.delete('/:id_experience/:id_skill', isAuthenticated, deleteExperienceSkill);
 
 module.exports = router;

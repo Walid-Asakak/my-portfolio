@@ -9,6 +9,8 @@ const {
     deleteProfile
 } = require('../controllers/profile.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all profile informations :
 router.get('/', getAllProfile);
 
@@ -16,12 +18,12 @@ router.get('/', getAllProfile);
 router.get('/:id', getProfileById);
 
 // Create a new profile (only admin) :
-router.post('/', createNewProfile);
+router.post('/', isAuthenticated, createNewProfile);
 
 // Update a profile (only admin) :
-router.put('/:id', updateProfile);
+router.put('/:id', isAuthenticated, updateProfile);
 
 // Delete a profile (only admin) :
-router.delete('/:id', deleteProfile);
+router.delete('/:id', isAuthenticated, deleteProfile);
 
 module.exports = router;

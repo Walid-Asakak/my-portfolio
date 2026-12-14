@@ -10,6 +10,8 @@ const {
     deleteSkill
 } = require('../controllers/skill.controller');
 
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
 // Get all skills :
 router.get('/', getAllSkills);
 
@@ -17,12 +19,12 @@ router.get('/', getAllSkills);
 router.get('/:id', getSkillById);
 
 // Create a new skill (only admin) :
-router.post('/', createNewSkill);
+router.post('/', isAuthenticated, createNewSkill);
 
 // Update a skill (only admin) :
-router.put('/:id', updateSkill);
+router.put('/:id', isAuthenticated, updateSkill);
 
 // Delete a skill (only admin) :
-router.delete('/:id', deleteSkill);
+router.delete('/:id', isAuthenticated, deleteSkill);
 
 module.exports = router;
