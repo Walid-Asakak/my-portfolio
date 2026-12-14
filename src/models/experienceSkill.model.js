@@ -1,9 +1,9 @@
 const {DataTypes, Model} = require('sequelize');
 const { sequelize } = require('../config/sequelize');
 
-class ProjectSkill extends Model {}
+class ExperienceSkill extends Model {}
 
-ProjectSkill.init(
+ExperienceSkill.init(
     {
         id_experience: {
             type: DataTypes.INTEGER,
@@ -23,4 +23,4 @@ ProjectSkill.init(
     }
 );
 
-module.exports = ProjectSkill;
+module.exports = ExperienceSkill;
