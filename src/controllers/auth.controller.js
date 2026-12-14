@@ -2,6 +2,9 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
 const Admin = require('../models/admin.model');
+const BaseRepository = require('../repositories/baseRepository.repository');
+
+const adminRepository = new BaseRepository(Admin);
 
 const COOKIE_NAME = 'access_token';
 const TOKEN_EXPIRES_IN = '15m';
@@ -19,6 +22,11 @@ const getCookieOptions = () => ({
 // Only an admin has an account
 const login = async (req, res) => {
     try {
+        // Check if JWT_JETON_PRIVATE is filled (env)
+        if(!process.env.JWT_JETON_PRIVATE){
+            throw new Error('JWT secret jeton is not configured');
+        }
+
         const {email, password} = req.body;
 
         if(!email || !password) {
@@ -27,18 +35,15 @@ const login = async (req, res) => {
             })
         }
 
-        const admin = await Admin.findOne({where: {email}});
+        const admin = await adminRepository.findOne({
+            where: { email: email.trim() }
+        });
 
         // Check if Admin exists & password is correct
         if(!admin || !(await bcrypt.compare(password, admin.password))) {
             return res.status(401).json({
                 message: 'Invalid email or password'
-            })
-        }
-
-        // Check if JWT_JETON_PRIVATE is filled (env)
-        if(!process.env.JWT_JETON_PRIVATE){
-            throw new Error('JWT secret jeton is not configured')
+            });
         }
 
         // Token generation
