@@ -37,7 +37,7 @@ const createNewProfile = async (req, res) => {
         }
 
         // Check if the admin already has a profile
-        const isExistingProfile = await Profile.findOne({
+        const isExistingProfile = await profileRepository.findOne({
             where: { id_admin }
         });
 
