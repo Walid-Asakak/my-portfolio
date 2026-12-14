@@ -10,6 +10,7 @@ const imageRoutes = require('./routes/image.routes');
 const messageRoutes = require('./routes/message.routes');
 const profileRoutes = require('./routes/profile.routes');
 const projectSkillRoutes = require('./routes/projectSkill.routes');
+const experienceSkillRoutes = require('./routes/experienceSkill.routes');
 
 const app = express();
 
@@ -27,5 +28,6 @@ app.use('/images', imageRoutes);
 app.use('/messages', messageRoutes);
 app.use('/profiles', profileRoutes);
 app.use('/project-skills', projectSkillRoutes);
+app.use('/experience-skills', experienceSkillRoutes)
 
 module.exports = app;
