@@ -1,14 +1,15 @@
 const Profile = require('../models/profile.model');
-const Admin = require('../models/admin.model');
 const BaseRepository = require('../repositories/baseRepository.repository');
 
 const profileRepository = new BaseRepository(Profile);
-const adminRepository = new BaseRepository(Admin);
  
 // Create a new profile (only admin)
 const createNewProfile = async (req, res) => {
     try {
-        const {firstname, lastname, picture, description, phone_number, github, linkedin, cv, id_admin} = req.body;
+        const {firstname, lastname, picture, description, phone_number, github, linkedin, cv} = req.body;
+
+        // Get the authenticated admin :
+        const id_admin = req.auth.adminId;
 
         // All required fields must be provided
         if (
@@ -19,20 +20,10 @@ const createNewProfile = async (req, res) => {
             !phone_number || !phone_number.trim() ||
             !github || !github.trim() ||
             !linkedin || !linkedin.trim() ||
-            !cv || !cv.trim() ||
-            !id_admin
+            !cv || !cv.trim()
         ) {
             return res.status(400).json({
                 message: 'All profile fields are required'
-            });
-        }
-
-        // Check if the admin exists
-        const admin = await adminRepository.findById(id_admin);
-
-        if(!admin){
-            return res.status(404).json({
-                message: 'Admin not found'
             });
         }
 
@@ -141,6 +132,13 @@ const updateProfile = async(req, res) => {
             });
         }
 
+        // Check if the authenticated admin owns this profile
+        if(String(profile.id_admin) !== String(req.auth.adminId)){
+            return res.status(403).json({
+                message: 'You are not allowed to modify this profile'
+            });
+        }
+
         await profileRepository.update(profile, {
             firstname: firstname.trim(),
             lastname: lastname.trim(),
@@ -174,6 +172,13 @@ const deleteProfile = async (req, res) => {
         if (!profile) {
             return res.status(404).json({
                 message: 'Profile not found'
+            });
+        }
+
+        // Check if the authenticated admin owns this profile
+        if(String(profile.id_admin) !== String(req.auth.adminId)){
+            return res.status(403).json({
+                message: 'You are not allowed to delete this profile'
             });
         }
 

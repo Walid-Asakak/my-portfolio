@@ -46,6 +46,7 @@ Profile.init(
         id_admin: {
             type: DataTypes.INTEGER,
             allowNull: false,
+            unique: true,
             references:{
                 model: 'admin',
                 key: 'id'
